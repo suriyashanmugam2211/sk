@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090512">
+<title>A little surprise ♡</title>
+<style>
+:root{--pink:#ff58dc;--violet:#a879ff;--cyan:#65e7ff;--ink:#090512}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 10%,#24103d 0%,#10091e 42%,#05040b 100%);color:#fff;font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:47px 47px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.12}to{opacity:.42}}
+.glow{color:#fff;text-shadow:0 0 8px var(--pink),0 0 22px var(--pink),0 0 44px #9d36ff}
+.wrap{position:relative;z-index:1;max-width:680px;margin:auto;padding:28px 18px 48px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kicker{font:600 10px/1.5 Arial,sans-serif;letter-spacing:.32em;color:#d9b9ff;text-transform:uppercase}
+h1{font-size:clamp(38px,10vw,68px);font-weight:400;line-height:1.02;text-align:center;margin:17px 0 10px}
+.sub{font:14px/1.7 Arial,sans-serif;color:#d7c9e9;text-align:center;max-width:330px}
+button{border:1px solid #ff73e6;background:linear-gradient(120deg,#711b86aa,#27125dcc);color:#fff;border-radius:999px;padding:15px 27px;font:700 11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 0 12px #ed4bdc, inset 0 0 16px #c64dff44;cursor:pointer;margin-top:26px;transition:.25s}
+button:active{transform:scale(.96)}
+button:hover{box-shadow:0 0 24px #ed4bdc,0 0 55px #7d42ff}
+.signature{margin-top:22px;color:#b7a3d3;font:11px Arial,sans-serif;letter-spacing:.12em}
+#experience{display:none;width:100%;text-align:center}
+.topline{font:10px Arial,sans-serif;letter-spacing:.28em;color:#d5b7ff;margin:8px 0 22px}
+.stage{height:min(62vh,510px);min-height:390px;position:relative;display:flex;align-items:center;justify-content:center;perspective:1000px}
+.polaroid{position:absolute;width:min(72vw,330px);background:#f8f2f6;padding:11px 11px 43px;box-shadow:0 0 12px #fa5de9,0 0 34px #a84dff88,0 18px 45px #000b;transform:rotate(-4deg) scale(.88);opacity:0;transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.polaroid.active{opacity:1;transform:rotate(var(--tilt)) scale(1)}
+.polaroid img{display:block;width:100%;height:min(48vh,390px);object-fit:cover;background:#21152a}
+.polaroid .caption{position:absolute;bottom:12px;left:8px;right:8px;color:#49344b;font:italic 13px Georgia,serif}
+.lyric{min-height:74px;margin:12px auto 0;max-width:560px;color:#ffe5fb;font-size:clamp(21px,6vw,31px);line-height:1.35;text-shadow:0 0 9px #ff54d7,0 0 24px #a64dff;opacity:0;transform:translateY(10px);transition:.65s}
+.lyric.show{opacity:1;transform:translateY(0)}
+.note{font:11px/1.6 Arial,sans-serif;color:#bcaed0;margin-top:12px}
+.controls{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:17px}
+.controls button{margin:0;padding:11px 16px;font-size:10px}
+.progress{width:min(58vw,250px);height:3px;background:#ffffff2b;border-radius:9px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));box-shadow:0 0 9px var(--pink)}
+.final{display:none;margin:28px auto 0;max-width:440px;padding:18px;border:1px solid #c05aff88;border-radius:18px;background:#160d25bb;box-shadow:0 0 25px #a33cff44}
+.final h2{font-size:25px;font-weight:400;margin:0 0 10px}
+.final p{font:14px/1.8 Arial,sans-serif;color:#e4d8ef;margin:0}
+.smallprint{font:10px Arial,sans-serif;color:#81728e;margin-top:25px}
+@media(max-width:380px){.stage{min-height:350px}.polaroid{width:78vw}.polaroid img{height:42vh}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="intro">
+    <div class="kicker">a tiny thing, made with love</div>
+    <h1 class="glow">Hiii chloooo<span style="color:#ff9be9"> ♡</span></h1>
+    <p class="sub">Whenever the world feels a little too heavy, I hope this reminds you that you are not alone.</p>
+    <button id="open">Tap to open your surprise ✦</button>
+    <div class="signature">A LITTLE GIFT FROM <span class="glow">SURIYAKALA</span></div>
+  </section>
+
+  <section id="experience" aria-live="polite">
+    <div class="topline">OUR LITTLE MEMORY GALLERY · ♡</div>
+    <div class="stage" id="stage">
+      <figure class="polaroid"><img src="assets/memory-1.jpg" alt="A favourite memory"><figcaption class="caption">a moment to keep ♡</figcaption></figure>
+      <figure class="polaroid"><img src="assets/memory-2.jpg" alt="A favourite memory"><figcaption class="caption">you, being you ✨</figcaption></figure>
+      <figure class="polaroid"><img src="assets/memory-3.jpg" alt="A favourite memory"><figcaption class="caption">one for the memories</figcaption></figure>
+      <figure class="polaroid"><img src="assets/memory-4.jpg" alt="A favourite memory"><figcaption class="caption">keep that smile 💗</figcaption></figure>
+      <figure class="polaroid"><img src="assets/memory-5.jpg" alt="A favourite memory"><figcaption class="caption">always cheering for you</figcaption></figure>
+    </div>
+    <div class="lyric" id="lyric">Yaar ponaa…</div>
+    <div class="controls">
+      <button id="pause">Pause music</button>
+      <div class="progress"><div id="bar"></div></div>
+    </div>
+    <div class="note">Turn your sound on · made just for you</div>
+    <div class="final" id="final">
+      <h2 class="glow">Nee kalangaathadi… ♡</h2>
+      <p>Whatever happens, you don't have to face it all alone. I'm here — to listen, to laugh with you, and to remind you how special you are.<br><br>With love, Suriyakala 💜</p>
+    </div>
+    <div class="smallprint">A small reminder: you matter more than you know.</div>
+  </section>
+  <audio id="song" preload="auto" src="assets/song.mp3"></audio>
+</main>
+<script>
+const openBtn=document.getElementById('open'), intro=document.getElementById('intro'), exp=document.getElementById('experience');
+const audio=document.getElementById('song'), cards=[...document.querySelectorAll('.polaroid')], lyric=document.getElementById('lyric');
+const pause=document.getElementById('pause'), bar=document.getElementById('bar'), final=document.getElementById('final');
+let cardTimer, lyricTimer, started=false;
+const lines=[
+  {t:0, s:"Yaar ponaa…"},
+  {t:3.0, s:"Yaar ponaa… enna naa irupenadi…"},
+  {t:7.0, s:"Nee kalangaathadi… ♡"},
+  {t:10.5,s:"May all your day becomes good💜"}
+];
+function showLine(i){lyric.classList.remove('show');setTimeout(()=>{lyric.textContent=lines[i].s;lyric.classList.add('show')},180)}
+function showCard(i){cards.forEach((c,j)=>{c.classList.toggle('active',j===i);c.style.setProperty('--tilt',j%2===0?'-4deg':'4deg')});}
+function startCards(){let i=0;showCard(0);cardTimer=setInterval(()=>{i=(i+1)%cards.length;showCard(i)},2600)}
+function syncLyrics(){let i=0;showLine(0);lyricTimer=setInterval(()=>{if(i<lines.length-1){i++;showLine(i)}else{clearInterval(lyricTimer)}},3000)}
+openBtn.addEventListener('click',async()=>{
+  if(started)return; started=true; intro.style.display='none'; exp.style.display='block';
+  try{await audio.play();}catch(e){lyric.textContent="Tap play to start the song ♡";}
+  startCards();syncLyrics();
+});
+pause.addEventListener('click',()=>{if(audio.paused){audio.play();pause.textContent='Pause music'}else{audio.pause();pause.textContent='Play music'}});
+audio.addEventListener('timeupdate',()=>{if(audio.duration)bar.style.width=(audio.currentTime/audio.duration*100)+'%'});
+audio.addEventListener('ended',()=>{clearInterval(cardTimer);final.style.display='block';pause.textContent='Replay music';});
+pause.addEventListener('click',()=>{if(audio.ended){audio.currentTime=0;audio.play();final.style.display='none';}});
+</script>
+</body>
+</html>
